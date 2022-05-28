@@ -1,0 +1,4 @@
+*.pyc
+fastapi/
+__pycache__/
+*.zip
