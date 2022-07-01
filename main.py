@@ -20,7 +20,7 @@ from pyparsing import original_text_for
 app = FastAPI()
 
 @app.post("/convert-subject/")
-async def convert_subject(subject: str, run: int):
+async def convert_subject(subject: str, run: int, powerlinefreq: int):
 
 
     # Download the data for subject 1, for the 2 minutes of eyes closed rest task.
@@ -38,7 +38,7 @@ async def convert_subject(subject: str, run: int):
     # Load the data from "2 minutes eyes closed rest"
     edf_path = eegbci.load_data(subject=_subject, runs=_run)[0]
     raw = mne.io.read_raw_edf(edf_path, preload=False)
-    raw.info['line_freq'] = 50  # specify power line frequency as required by BIDS
+    raw.info['line_freq'] = powerlinefreq  # specify power line frequency as required by BIDS
     subject_id = subject
 
     # define a task name and a directory where to save the data to
@@ -52,7 +52,7 @@ async def convert_subject(subject: str, run: int):
     print_dir_tree(bids_root)
      
 @app.post('/convert-group-studies/')
-async def convert_group_studies(folder_name: str,  origin: str , subjects: str):
+async def convert_group_studies(folder_name: str,  origin: str , subjects: str, powerlinefreq: int):
     """
     BIDS conversion for group studies
     
@@ -86,7 +86,8 @@ async def convert_group_studies(folder_name: str,  origin: str , subjects: str):
     runs = [
         4,   # This is run #1 of imagining to open/close left or right fist
         8,   # ... run #2
-        12,  # ... run #3
+        13,  # ... run #3
+    
     ]
 
     # map the eegbci run numbers to the number of the run in the motor imagery task
